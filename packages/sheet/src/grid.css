@@ -1,0 +1,469 @@
+/* 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh */
+.monitor {
+  --ink: #16202b;
+  --muted: #5f6b7a;
+  --line: #e3e8ee;
+  --wash: #f6f8fa;
+  --accent: #2f4bd8;
+  --accent-wash: #eef1fd;
+  --gain: #0b7a53;
+  --loss: #b93127;
+
+  flex: 1;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.monitor-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.monitor-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.monitor-head h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.monitor .status {
+  margin: 6px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.monitor .status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9aa5b1;
+  flex: none;
+}
+
+.monitor .status[data-kind="live"]::before {
+  background: var(--gain);
+}
+
+.monitor .status[data-kind="simulated"]::before {
+  background: #d99a1c;
+}
+
+.monitor .status[data-kind="invalid-key"]::before,
+.monitor .status[data-kind="rate-limited"]::before {
+  background: var(--loss);
+}
+
+.monitor button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.monitor button.danger {
+  background: #ffffff;
+  color: var(--loss);
+  border-color: #e7c4c0;
+}
+
+.monitor button.ticker-button,
+.monitor button.placeholder-btn {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.monitor button.placeholder-btn {
+  color: #8a94a1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.monitor .ticker-edit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.monitor .ticker-edit input {
+  width: 72px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.monitor .ticker-edit button {
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.monitor button {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.monitor button:hover {
+  background: #2640bd;
+}
+
+.monitor button.danger:hover {
+  background: #fff5f4;
+}
+
+.monitor button.ticker-button:hover,
+.monitor button.placeholder-btn:hover {
+  background: transparent;
+  color: inherit;
+}
+
+.monitor button.quiet {
+  background: #ffffff;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.monitor button.quiet:hover {
+  background: var(--wash);
+}
+
+.monitor button:focus-visible,
+.monitor input:focus-visible,
+.monitor a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.monitor .banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 10px 16px;
+  background: #fdf6e3;
+  border: 1px solid #f0e0b2;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.monitor .key-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.monitor .key-panel input {
+  font: inherit;
+  padding: 7px 10px;
+  min-width: 220px;
+  border: 1px solid #cbd3dc;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.monitor .key-panel a {
+  color: var(--accent);
+}
+
+.monitor .key-error {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--loss);
+}
+
+.monitor .grid-scroll {
+  overflow-x: auto;
+  outline: none;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.monitor table {
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.monitor col.check {
+  width: 44px;
+}
+
+.monitor col.ticker {
+  width: 160px;
+}
+
+.monitor th.check,
+.monitor td.check {
+  padding: 0 8px;
+  text-align: center;
+}
+
+.monitor col.price,
+.monitor col.change {
+  width: 140px;
+}
+
+.monitor th,
+.monitor td {
+  padding: 0 16px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.monitor th {
+  height: 40px;
+  background: var(--wash);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.monitor td {
+  height: 48px;
+  border-bottom: 1px solid var(--line);
+  cursor: default;
+}
+
+.monitor tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.monitor tbody tr:hover td {
+  background: #fafbfc;
+}
+
+.monitor th.price,
+.monitor th.change,
+.monitor td.price,
+.monitor td.change {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.monitor td.ticker {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: text;
+}
+
+.monitor td.price {
+  font-weight: 500;
+}
+
+.monitor td.dimmed,
+.monitor .missing {
+  color: #8a94a1;
+}
+
+.monitor .placeholder {
+  color: #8a94a1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.monitor tbody td.range {
+  background: var(--accent-wash);
+}
+
+.monitor td.focus {
+  box-shadow: inset 0 0 0 2px #c3ccd6;
+}
+
+.monitor .grid-scroll:focus td.focus {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.monitor td.editing::after {
+  content: "";
+  display: inline-block;
+  width: 1.5px;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: caret 1s steps(1) infinite;
+}
+
+.monitor .amount,
+.monitor .chip {
+  display: inline-block;
+  border-radius: 6px;
+}
+
+.monitor .amount {
+  margin: 0 -6px;
+  padding: 2px 6px;
+}
+
+.monitor .chip {
+  min-width: 64px;
+  padding: 3px 8px;
+  font-size: 14px;
+  font-weight: 550;
+  text-align: right;
+  background: var(--wash);
+  color: var(--muted);
+}
+
+.monitor .chip[data-direction="up"] {
+  color: var(--gain);
+}
+
+.monitor .chip[data-direction="down"] {
+  color: var(--loss);
+}
+
+.monitor .flash {
+  animation: tickflash 400ms ease-out;
+}
+
+@keyframes tickflash {
+  from {
+    box-shadow: 0 0 0 2px rgba(47, 75, 216, 0.35);
+  }
+}
+
+.monitor .loading {
+  display: inline-block;
+  width: 56px;
+  height: 10px;
+  border-radius: 5px;
+  vertical-align: middle;
+  background: linear-gradient(90deg, var(--line) 25%, var(--wash) 50%, var(--line) 75%);
+  background-size: 200% 100%;
+  animation: loading 1.2s linear infinite;
+}
+
+.monitor .loading.wide {
+  width: 140px;
+  max-width: 100%;
+}
+
+@keyframes loading {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.monitor.workspace {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px 0 64px;
+}
+
+.monitor.workspace .monitor-head,
+.monitor.workspace .banner,
+.monitor.workspace .key-panel {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.monitor.workspace .grid-scroll {
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+}
+
+.monitor.workspace h1 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+@media (max-width: 560px) {
+  .monitor {
+    padding: 24px 16px 48px;
+  }
+
+  .monitor-head h1 {
+    font-size: 23px;
+  }
+
+  .monitor th,
+  .monitor td {
+    padding: 0 10px;
+  }
+
+  .monitor col.ticker {
+    width: 72px;
+  }
+
+  .monitor col.price {
+    width: 96px;
+  }
+
+  .monitor col.change {
+    width: 92px;
+  }
+
+  .monitor .chip {
+    min-width: 0;
+    padding: 3px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monitor .flash,
+  .monitor .loading,
+  .monitor td.editing::after {
+    animation: none;
+  }
+}
